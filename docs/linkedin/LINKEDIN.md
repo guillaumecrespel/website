@@ -36,7 +36,7 @@ Applications métier sur mesure pour TPE/PME & C(P)TO freelance · Des logiciels
 Variante orientée missions (plus de mots-clés pour les recruteurs) :
 
 ```
-C(P)TO freelance · CTO de transition, MVP, architecture · Co-fondateur d'uni rakun, 6 SaaS en service · React, Node.js, TypeScript · Nantes
+C(P)TO freelance · CTO de transition, MVP, architecture · Co-fondateur d'uni rakun, 7 SaaS en service · React, Node.js, TypeScript · Nantes
 ```
 
 Variante orientée clients TPE/PME :
@@ -66,9 +66,9 @@ Un C(P)TO freelance pour lancer et faire grandir votre produit, au format qui vo
 • Formation & mentorat : vos équipes montent en compétence sur Node.js et React
 
 → Nos applications
-Avec Fabien Juif, nous concevons, hébergeons et maintenons nos applications au sein d'uni rakun, notre studio : Kojimo, Brikia, QRakun, Moovi, Wagle et Woof.
+Avec Fabien Juif, nous concevons, hébergeons et maintenons nos applications au sein d'uni rakun, notre studio : Kojimo, Brikia, QRakun, Moovi, Skära, Wagle et Woof.
 
-En chiffres : 16 ans à livrer des produits · 10 entreprises accompagnées · 6 SaaS conçus et lancés · 13 secteurs d'activité.
+En chiffres : 16 ans à livrer des produits · 10 entreprises accompagnées · 7 SaaS conçus et lancés · 13 secteurs d'activité.
 
 Stack : TypeScript de bout en bout (React, Node.js), PostgreSQL et Supabase, .NET / C#, le cloud (AWS, Google Cloud, Azure) et l'IA générative (OpenAI, Claude, Mistral, RAG). Basé à Nantes, sur site ou à distance.
 
@@ -93,7 +93,7 @@ uni rakun, c'est notre studio de développement. Avec Fabien Juif, nous y concev
 
 Notre modèle pour les TPE et PME : on part d'un vrai besoin et d'un premier client, on construit l'outil avec lui, puis on le propose aux autres pros du métier, par abonnement.
 
-En service : Kojimo (immobilier), Brikia (bâtiment), QRakun (liens et QR codes), Moovi (coaching sportif), Wagle (feature flags) et Woof (agents de code).
+En service : Kojimo (immobilier), Brikia (bâtiment), QRakun (liens et QR codes), Moovi (coaching sportif), Skära (saison de swimrun), Wagle (feature flags) et Woof (agents de code).
 
 unirakun.fr
 ```
@@ -118,7 +118,7 @@ Dans l'ordre :
 
 1. **Lien** `https://guillaumecrespel.fr/fr/`. Titre : `Applications sur mesure & C(P)TO freelance`. LinkedIn récupère seul l'image de partage du site.
 2. **Le post de lancement**, une fois publié (menu « … » du post > Ajouter à la sélection).
-3. **Média** `selection-apps-fr.png`. Titre : `Votre application métier, au prix d'un abonnement`. Description : `Vous décrivez votre quotidien, je construis l'outil avec vous, vous payez au mois. 6 applications déjà en service. guillaumecrespel.fr/fr/#apps`
+3. **Média** `selection-apps-fr.png`. Titre : `Votre application métier, au prix d'un abonnement`. Description : `Vous décrivez votre quotidien, je construis l'outil avec vous, vous payez au mois. 7 applications déjà en service. guillaumecrespel.fr/fr/#apps`
 4. **Média** `selection-missions-fr.png`. Titre : `C(P)TO freelance : choisissez votre format`. Description : `CTO de transition, MVP, architecture ou formation, pour les startups, scale-ups et grands comptes. guillaumecrespel.fr/fr/#services`
 5. **Média** document `guillaume_crespel_cv_fr.pdf` (le PDF du site). Titre : `CV · Guillaume Crespel`.
 
@@ -149,7 +149,7 @@ Depuis 16 ans, je livre des produits, de la startup au grand compte. Aujourd'hui
 
 → Vous êtes une startup ou une scale-up ? Je viens en C(P)TO freelance : CTO de transition, MVP, architecture ou mentorat.
 
-Sur le site : nos 6 applications en service, mon parcours, et un CV à jour en PDF.
+Sur le site : nos 7 applications en service, mon parcours, et un CV à jour en PDF.
 
 Le lien est en commentaire. Et si vous pensez à quelqu'un que ça peut aider, partagez-lui : il y a même un bouton pour ça.
 
@@ -191,9 +191,9 @@ A freelance C(P)TO to launch and grow your product, in the format that suits you
 • Training & mentoring: your teams level up on Node.js and React
 
 → Our apps
-With Fabien Juif, we design, host and maintain our apps at uni rakun, our studio: Kojimo, Brikia, QRakun, Moovi, Wagle and Woof.
+With Fabien Juif, we design, host and maintain our apps at uni rakun, our studio: Kojimo, Brikia, QRakun, Moovi, Skära, Wagle and Woof.
 
-In numbers: 16 years shipping products · 10 companies supported · 6 SaaS products shipped · 13 industries.
+In numbers: 16 years shipping products · 10 companies supported · 7 SaaS products shipped · 13 industries.
 
 Stack: TypeScript end to end (React, Node.js), PostgreSQL and Supabase, .NET / C#, the cloud (AWS, Google Cloud, Azure) and generative AI (OpenAI, Claude, Mistral, RAG). Based in Nantes, France, on site or remote.
 
@@ -215,7 +215,7 @@ uni rakun is our development studio. With Fabien Juif, we design, host and maint
 
 Our model for small businesses: start from a real need and a first client, build the tool with them, then offer it to other professionals in the same trade, as a subscription.
 
-In service: Kojimo (real estate), Brikia (construction), QRakun (links and QR codes), Moovi (sports coaching), Wagle (feature flags) and Woof (coding agents).
+In service: Kojimo (real estate), Brikia (construction), QRakun (links and QR codes), Moovi (sports coaching), Skära (swimrun season), Wagle (feature flags) and Woof (coding agents).
 
 unirakun.fr
 ```
@@ -239,7 +239,7 @@ For 16 years I've been shipping products, from startups to large companies. Toda
 
 → A startup or a scale-up? I join as a freelance C(P)TO: interim CTO, MVP, architecture or mentoring.
 
-On the site: our 6 apps in service, my background, and an up-to-date resume in PDF.
+On the site: our 7 apps in service, my background, and an up-to-date resume in PDF.
 
 Link in the first comment. And if someone comes to mind, send it their way: there's even a button for that.
 
