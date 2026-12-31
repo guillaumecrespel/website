@@ -150,6 +150,10 @@
       "name": "Moovi",
       "description": "A sports coaching app: your training sessions land in your calendar and on your watch."
     },
+    "skara": {
+      "name": "Skära",
+      "description": "Plan your swimrun season: every race on a map, your picks in your calendar."
+    },
     "beta": "Beta"
   },
   "experiences": {
