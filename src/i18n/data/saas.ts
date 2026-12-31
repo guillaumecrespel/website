@@ -1,7 +1,7 @@
 import { getDictionary, type Lang } from '../ui';
 import type { SectorId } from './sectors';
 
-export type SaaSId = 'kojimo' | 'brikia' | 'qrakun' | 'moovi' | 'wagle' | 'woof';
+export type SaaSId = 'kojimo' | 'brikia' | 'qrakun' | 'moovi' | 'skara' | 'wagle' | 'woof';
 
 export interface SaaS {
   id: SaaSId;
@@ -21,7 +21,11 @@ export interface SaaS {
   accent: string;
   sector: SectorId | null;
   /** schema.org applicationCategory. */
-  category: 'BusinessApplication' | 'DeveloperApplication' | 'HealthApplication';
+  category:
+    | 'BusinessApplication'
+    | 'DeveloperApplication'
+    | 'HealthApplication'
+    | 'SportsApplication';
   status?: 'alpha' | 'beta';
 }
 
@@ -78,6 +82,17 @@ const PRODUCTS: Omit<SaaS, 'name' | 'description'>[] = [
     sector: 'sport',
     category: 'HealthApplication',
     status: 'beta',
+  },
+  {
+    id: 'skara',
+    url: 'https://skaraswimrun.com',
+    icon: 'skara',
+    iconKind: 'color',
+    bgColor: '#ffffff',
+    fgColor: '#0e1013',
+    accent: '#ffcd00',
+    sector: 'sport',
+    category: 'SportsApplication',
   },
   {
     id: 'wagle',

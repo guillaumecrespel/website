@@ -150,6 +150,10 @@
       "name": "Moovi",
       "description": "L'app de coaching sportif : vos séances arrivent dans votre agenda et sur votre montre."
     },
+    "skara": {
+      "name": "Skära",
+      "description": "Planifiez votre saison de swimrun : toutes les courses sur une carte, vos choix dans votre agenda."
+    },
     "beta": "Bêta"
   },
   "experiences": {
