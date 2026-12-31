@@ -1,28 +1,39 @@
 # Deployment
 
-The site is deployed to [Fly.io](https://fly.io) on every push to `main`
-(`.github/workflows/fly-deploy.yml`, [Fly's recommended setup](https://fly.io/docs/launch/continuous-deployment-with-github-actions/)).
+The site is a static Astro build served by a Cloudflare Worker, like the Brikia site. Every push to
+`main` deploys it (`.github/workflows/deploy.yml`).
 
 ## How it works
 
-1. GitHub Actions runs `flyctl deploy --remote-only`.
-2. Fly builds the `Dockerfile`:
-   - **build stage** (Node 24, pnpm via Corepack): `pnpm install --frozen-lockfile` then
-     `pnpm build`. `PUPPETEER_SKIP_DOWNLOAD=true` keeps Chrome out of the image.
-   - **runtime stage**: `nginx:stable-alpine` serving `dist/` with `deploy/nginx.conf`.
-3. Fly serves the app on port 80 behind its HTTPS proxy (`fly.toml`).
+1. GitHub Actions runs `pnpm test`, `pnpm build`, then `wrangler deploy`.
+2. Wrangler uploads `dist/` and `worker/index.js` (configuration: `wrangler.jsonc`).
+3. The Worker answers on two custom domains, `guillaumecrespel.fr` and `www.guillaumecrespel.fr`.
+   Cloudflare creates their DNS records and certificates; no record to maintain by hand.
 
-## nginx behaviour (`deploy/nginx.conf`)
+## Worker behaviour (`worker/index.js`)
 
-- `www.guillaumecrespel.fr` answers `301` to `https://guillaumecrespel.fr` (path and query kept).
+- `http://` and `www.` answer `301` to `https://guillaumecrespel.fr` (path and query kept).
 - `/` answers `302` to `/fr/` or `/en/` from `Accept-Language` (`Vary: Accept-Language`).
+- A missing trailing slash (`/fr`, `/en/cv`) answers `301`.
 - Indexing hints for files that are not pages: the resume PDFs send
   `Link: <…/{lang}/cv/>; rel="canonical"`, `llms*.txt` and `.vcf` send `X-Robots-Tag: noindex`
   (still readable by anyone, just kept out of search results).
 - `/_astro/*` (hashed files) cached one year, immutable; HTML always revalidated.
-- gzip for text assets, security headers (`deploy/security-headers.conf`), custom `404.html`.
+- Security headers on every answer, custom `404.html`. Cloudflare compresses text by itself.
 - `/sw.js` is never cached: it is a kill switch that removes the cache-first service worker
   shipped by an earlier version of the site. Keep it deployed for a few months.
+
+These rules are tested in `worker/index.test.js` (`pnpm test`).
+
+## Cloudflare zone settings
+
+Cloudflare can rewrite pages on the way out. For this site, in the dashboard:
+
+- Security → Settings → **Email Address Obfuscation**: off (it rewrites `mailto:` links and adds a
+  script to every page).
+- Security → Settings → **AI Crawler and Agent access policies**: allow Search, Agents and Training
+  (`robots.txt` and `llms.txt` welcome them).
+- **Web Analytics**: automatic setup disabled (it adds a script to every page).
 
 ## Generated assets
 
@@ -35,24 +46,23 @@ git add public/cv public/og
 
 ## Secrets
 
-`FLY_API_TOKEN` must exist in the repository secrets:
+`CLOUDFLARE_API_TOKEN` must exist in the repository secrets. Create it in the Cloudflare dashboard
+(My Profile → API Tokens) from the **Edit Cloudflare Workers** template, limited to the account that
+holds the zone and to the zone `guillaumecrespel.fr`, then:
 
 ```bash
-flyctl tokens create deploy -x 999999h
+gh secret set CLOUDFLARE_API_TOKEN
 ```
 
-Copy the whole value (including the `FlyV1 ` prefix) into
-GitHub → Settings → Secrets and variables → Actions → `FLY_API_TOKEN`.
-
-## Checking the image locally
+## Checking locally
 
 ```bash
-docker build -t website .
-docker run --rm -p 8080:80 website
-curl -sI -H 'Accept-Language: en' http://localhost:8080/   # 302 → /en/
+pnpm preview                                                # build + Worker
+curl -sI -H 'Accept-Language: en' http://localhost:8787/    # 302 → /en/
 ```
 
 ## Troubleshooting
 
-- Authentication error in the workflow: check the `FLY_API_TOKEN` secret.
-- Runtime problem: `flyctl logs`.
+- Authentication error in the workflow: check the `CLOUDFLARE_API_TOKEN` secret.
+- Bad release: `pnpm exec wrangler rollback` puts the previous version back.
+- Runtime problem: `pnpm exec wrangler tail`.

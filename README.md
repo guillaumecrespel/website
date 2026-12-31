@@ -1,4 +1,4 @@
-![Deploy](https://github.com/guillaumecrespel/website/actions/workflows/fly-deploy.yml/badge.svg)
+![Deploy](https://github.com/guillaumecrespel/website/actions/workflows/deploy.yml/badge.svg)
 
 # guillaumecrespel.fr
 
@@ -37,7 +37,7 @@ computed at build time from the mission dates: rebuild to refresh them.
 
 | URL                                    | Purpose                                                       |
 | -------------------------------------- | ------------------------------------------------------------- |
-| `/`                                    | Language negotiation (302 by nginx from `Accept-Language`)    |
+| `/`                                    | Language negotiation (302 by the Worker, `Accept-Language`)   |
 | `/fr/`, `/en/`                         | Home page                                                     |
 | `/fr/cv/`, `/en/cv/`                   | Printable resume, source of the PDFs                          |
 | `/cv/guillaume_crespel_cv_{fr,en}.pdf` | Generated PDFs (committed)                                    |
@@ -62,17 +62,19 @@ pnpm install
 pnpm dev               # http://localhost:4321
 pnpm check             # astro check + biome
 pnpm format            # biome check --write
+pnpm test              # tests of the Cloudflare Worker (worker/)
 pnpm build             # static build in dist/
+pnpm preview           # build, then serve it with the Worker on http://localhost:8787
 pnpm generate:assets   # rebuild, then PDFs (public/cv) and social cards (public/og)
 pnpm generate:icons    # favicons from src/assets/images/portrait.jpg
 ```
 
 After changing experiences or copy, run `pnpm generate:assets` and commit `public/cv` and
-`public/og`: the production image never runs Chrome.
+`public/og`: the deployment never runs Chrome.
 
 ## Deployment
 
-Pushing to `main` deploys to Fly.io (`.github/workflows/fly-deploy.yml`). The Docker image builds
-the site with Node 24 and serves `dist/` with nginx (`deploy/nginx.conf`: language redirect,
-caching, compression, security headers, 404 page). Pull requests run `pnpm check` and `pnpm build`
-(`.github/workflows/ci.yml`). See [DEPLOYMENT.md](DEPLOYMENT.md).
+Pushing to `main` deploys to Cloudflare (`.github/workflows/deploy.yml`): a Worker serves the static
+build, like the Brikia site. `wrangler.jsonc` holds the configuration, `worker/index.js` the language
+redirect, caching, security headers and 404 page. Pull requests run `pnpm check`, `pnpm test` and
+`pnpm build` (`.github/workflows/ci.yml`). See [DEPLOYMENT.md](DEPLOYMENT.md).

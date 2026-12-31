@@ -10,7 +10,8 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview",
+    "preview": "astro build && wrangler dev",
+    "test": "node --test worker/*.test.js",
     "astro": "astro",
     "check": "astro check && biome check .",
     "lint": "biome lint .",
@@ -37,9 +38,9 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@biomejs/biome": "2.6.7",
-    "@flydotio/dockerfile": "^0.7.15",
     "puppeteer": "^25.17.0",
     "tsx": "^4.23.15",
-    "typescript": "^6.0.3"
+    "typescript": "^6.0.3",
+    "wrangler": "^4.177.0"
   }
 }
