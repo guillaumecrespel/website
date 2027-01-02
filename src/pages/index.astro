@@ -1,8 +1,8 @@
 ---
 /**
  * Language negotiation for `/`.
- * In production nginx answers `/` with a 302 based on Accept-Language
- * (see nginx.conf); this page is the fallback for other hosts and previews.
+ * In production the Worker answers `/` with a 302 based on Accept-Language
+ * (see worker/index.js); this page is the fallback for other hosts and previews.
  */
 import { absoluteUrl } from '@/lib/site';
 ---
